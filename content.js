@@ -1,9 +1,9 @@
 // 자료나 공지를 수정할 때는 이 파일을 편집하세요.
 const siteContent = {
-  notices: ["테스트 중입니다"],
+  notices: ["안녕하세요.. 시험 테스트 중입니다"],
   channels: [
     {
-      name: "6070 인생트로트PL",
+      name: "6070 인생트로트 PL",
       banner: "./images/trot.jpg",
       channel: "https://www.youtube.com/@trotpd",
       video: "https://www.youtube.com/watch?v=k_JGefNl62I"
