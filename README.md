@@ -1,54 +1,32 @@
-# yanadu.com · 6070 인생트로트
+# 6070 인생트로트 · GitHub Pages 공개 홈페이지
 
-## 들어 있는 기능
+## 실행과 게시
 
-| 화면 | 이용 권한 |
-| --- | --- |
-| 홈, YouTube 채널 3개, 대표 영상 | 누구나 |
-| 자유게시판 글 읽기 | 누구나 |
-| 자유게시판 글쓰기, 자기 글 삭제 | Google 로그인 회원 |
-| 공지사항과 음악 자료실 읽기·재생 | 누구나 |
-| 공지, 음악 자료, 홈 대표 영상 등록·삭제 및 게시판 관리 | 관리자 |
-| 6070 AI 작사·작곡 스튜디오 | 관리자 또는 승인된 회원 |
+압축을 풀고 `index.html`을 브라우저에서 열면 홈페이지를 확인할 수 있습니다.
 
-방문자는 **스튜디오 실행**을 눌렀을 때 Google 로그인 화면을 만납니다. 게시판에서 글을 쓸 때도 Google 로그인이 필요합니다. 최초 로그인으로 회원이 등록됩니다. 스튜디오는 **사용 신청 → 관리자 승인** 후 열립니다. 승인을 해제하면 이후 페이지와 프로그램 파일 요청이 차단됩니다. 사용자가 이미 열어 둔 브라우저 편집기나 내려받은 파일은 회수할 수 없습니다.
+1. GitHub에서 공개 저장소를 만듭니다.
+2. 압축을 푼 뒤 **폴더 안의 파일들**을 저장소 최상위에 올립니다. 올린 후 `index.html`이 저장소 첫 화면에 보여야 합니다. `.nojekyll` 파일은 웹 업로드에서 빠졌다면 GitHub의 **Add file → Create new file**에서 이 이름으로 빈 파일을 만들면 됩니다.
+3. **Settings → Pages → Deploy from a branch**를 선택한 뒤 브랜치를 `main`, 폴더를 `/(root)`로 지정해 저장합니다. GitHub가 표시하는 임시 주소에서 화면을 확인합니다. [GitHub Pages 게시 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+4. 도메인 소유권을 확인하고, **Settings → Pages → Custom domain**에 `yanadu.com`을 추가합니다. 그 후 도메인 등록 업체에서 GitHub 공식 안내에 맞게 DNS를 설정하고, 인증서가 준비되면 **Enforce HTTPS**를 켭니다. 이미 도메인에서 메일을 사용 중이라면 메일 관련 DNS 레코드는 유지합니다. [GitHub 사용자 지정 도메인 설정](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
-첫 버전은 Google 로그인으로 운영합니다. 네이버 로그인은 후속 작업 범위입니다. 스튜디오 안에서는 ChatGPT 요청서를 복사하고 결과를 붙여넣는 방식으로 사용합니다. 공개 홈페이지에는 이전 로컬 앱의 OpenAI API 키 연동을 포함하지 않았습니다.
+## 콘텐츠 바꾸기
 
-## 내 컴퓨터에서 먼저 실행하기
+GitHub 저장소에서 `content.js`를 열고 연필 버튼으로 편집한 뒤 **Commit changes**를 누르면 다음 배포에 반영됩니다. 아래 예제의 `VIDEO_ID`와 `FILE_ID`에는 실제 개별 영상·파일 주소를 넣으세요. 항목을 늘릴 때는 객체 사이에 쉼표를 넣습니다.
 
-Node.js 24 이상에서 ZIP을 푼 폴더를 열고 아래 명령을 실행합니다. 별도 패키지 설치가 필요 없습니다.
-
-```sh
-npm start
+```js
+const siteContent = {
+  featured: [
+    { title: "대표 영상 제목", url: "https://www.youtube.com/watch?v=VIDEO_ID" }
+  ],
+  music: [
+    { title: "곡 제목", url: "https://drive.google.com/file/d/FILE_ID/view", description: "곡 소개" }
+  ],
+  notices: [
+    { title: "홈페이지 오픈 안내", date: "2026-12-06", body: "공지 본문" }
+  ]
+};
 ```
 
-브라우저에서 `http://127.0.0.1:6080/`을 엽니다. Google 설정 없이도 공개 페이지를 둘러볼 수 있습니다. 권한 흐름 자동 검사는 `npm test`로 실행합니다. 테스트는 실제 계정 대신 테스트용 Google 응답과 임시 데이터베이스를 사용합니다.
-
-## yanadu.com에 올리기
-
-1. 이 소스의 실행 폴더를 **Node.js 24 이상을 구동할 수 있는 호스팅**에 올립니다. HTTPS를 처리하는 호스팅 설정에서 `yanadu.com` 방문 요청 전체를 Node 앱으로 전달합니다. 도메인만 갖고 있거나 HTML 파일만 올릴 수 있는 호스팅이라면 Node.js 호스팅이 필요합니다.
-2. Google Cloud 콘솔에서 **웹 애플리케이션** 유형의 OAuth 클라이언트를 만들고 승인된 리디렉션 URI에 `https://yanadu.com/auth/google/callback`을 등록합니다. 로컬에서 실제 로그인을 검증할 때는 별도 개발용 클라이언트 또는 로컬 콜백 `http://127.0.0.1:6080/auth/google/callback`을 등록합니다. [Google 로그인 설정 문서](https://developers.google.com/identity/openid-connect/openid-connect)
-3. 호스팅 환경 변수에 아래 값을 설정합니다. `env.example`을 복사해 `.env`를 써도 됩니다. `.env`와 실제 로그인 값은 공개 웹 폴더나 소스 ZIP에 넣지 않습니다.
-
-| 변수 | 운영 값 |
-| --- | --- |
-| `PUBLIC_ORIGIN` | `https://yanadu.com` |
-| `HOST` | 같은 서버의 HTTPS 프록시 뒤에서 실행할 때 `127.0.0.1`. 호스팅이 외부 바인딩을 지정하면 해당 값 사용 |
-| `PORT` | 호스팅의 앱 포트. 직접 지정 시 기본 6080 |
-| `DATA_FILE` | 영구 저장 공간의 SQLite 파일 경로. 예시 `./data/yanadu.sqlite` |
-| `GOOGLE_CLIENT_ID` | Google에서 발급한 웹 클라이언트 ID |
-| `GOOGLE_CLIENT_SECRET` | Google에서 발급한 클라이언트 비밀 값 |
-| `ADMIN_EMAILS` | 관리자 Google 계정 이메일. 여러 계정은 쉼표로 연결 |
-
-4. 호스팅 시작 명령을 `npm start`로 설정합니다. 앱이 운영 도메인의 요청을 직접 처리하도록 연결하세요. **소스 폴더 전체를 정적 사이트로 공개하면 스튜디오 파일이 노출됩니다.** 동적 Node 앱으로 서비스하세요. `www.yanadu.com`도 사용할 경우 HTTPS 설정에서 대표 주소 `https://yanadu.com`으로 이동시키세요.
-5. 관리자로 Google 로그인하고 상단 **관리자** 메뉴를 엽니다. Google에서 테스트 사용자만 허용하는 단계라면 일반 회원이 로그인할 수 있도록 Google 콘솔의 게시 상태도 확인합니다.
-
-게시글, 회원 및 승인 기록은 SQLite에 저장합니다. 재배포 시에도 유지되는 위치를 선택하세요. 백업은 호스팅의 SQLite 지원 백업을 쓰거나, 서비스를 잠시 중단한 상태에서 데이터 디렉터리를 백업하세요. 스튜디오 프로젝트와 등록 음원은 해당 회원의 **현재 브라우저**에 저장됩니다. 이전 로컬 앱이나 다른 기기에서 작업을 옮길 때는 앨범 ZIP 또는 프로젝트 JSON을 내보낸 뒤 새 사이트의 스튜디오에서 가져오세요.
-
-## 운영 화면 사용
-
-- **대표 영상**은 관리자에서 게시 위치를 ‘메인 대표 영상’으로 선택하고 개별 YouTube 영상 링크를 등록합니다. 가장 최근 등록 영상이 홈에 표시됩니다. 전달받은 링크는 채널 주소 3개라서 홈의 채널 카드에 넣었습니다. 채널 2·3 이름은 `views.mjs`에서 바꿀 수 있습니다. [YouTube 임베드 문서](https://developers.google.com/youtube/player_parameters)
-- **Drive 음악**은 음악 자료실이나 자유게시판에서 공유 가능한 개별 파일 링크를 등록합니다. 방문자가 Google 계정 없이 들으려면 해당 파일을 ‘링크가 있는 모든 사용자’에게 열어 주세요. 브라우저나 Drive 조건에 따라 미리보기가 열리지 않을 수 있어 ‘Google Drive에서 열기’ 링크를 함께 표시합니다.
-- **가입 승인**은 관리자 화면의 ‘스튜디오 사용 승인’ 영역에서 처리합니다. 게시판 이용은 스튜디오 승인과 별개입니다.
-- **검증 범위**에 공개 페이지, 로그인 화면, 권한 확인, 가입·승인·권한 해제, 게시글 등록 및 삭제, 미디어 주소 변환을 포함했습니다. 운영 도메인 배포, 실사용 Google 자격 증명으로의 로그인 및 사용자가 등록할 실제 미디어 재생은 운영 환경에서 확인이 필요합니다.
+- `featured`에는 YouTube **개별 영상** 링크를 등록합니다. 채널 링크 3개는 `index.html`에 연결되어 있습니다. 운영 채널 2·3의 표시 이름도 그 파일에서 바꿀 수 있습니다.
+- `music`에는 공개 Google Drive 파일이나 YouTube 개별 영상 링크를 등록합니다. Drive 파일을 비로그인 방문자에게 공개하려면 Drive에서 해당 파일의 공유 권한을 ‘링크가 있는 모든 사용자’로 설정합니다. 재생기를 열 수 없는 경우 원본 링크를 사용할 수 있습니다.
+- 이 공개 버전에는 방문자 글쓰기, 로그인, 관리자 화면, 회원용 스튜디오가 포함되어 있지 않습니다. 공지와 자료실은 GitHub 저장소를 편집할 수 있는 사람이 업데이트합니다.
