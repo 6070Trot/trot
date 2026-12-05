@@ -40,6 +40,10 @@ const siteContent = {
       title: "홈페이지 이용 안내",
       type: "안내",
       body: "음악과 영상은 상단 자료실에서 제목을 고른 뒤 재생기를 열어 감상할 수 있습니다. 홈의 채널별 영상에서 ▶를 누르면 YouTube 영상이 홈페이지 안에서 열립니다."
+    },
+    {title: "사진",
+     type: "이미지",
+     url: "https://drive.google.com/file/d/1mtGoYfwATrBS9stNuGuktJSXvMV-rrmR/view?usp=drive_link"
     }
   ]
 };
