@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>야나두 YADADU.COM</title>
+<meta name="description" content="야나두의 음악·영상·일반 자료실과 유튜브 채널을 만나보세요.">
+<meta name="theme-color" content="#fbf7f1">
+<link rel="stylesheet" href="./site.css">
+<script defer src="./content.js"></script>
+<script defer src="./site.js"></script></head>
+<body><a class="skip" href="#main">본문으로 이동</a><header><div class="wrap bar">
+  <a href="#home" class="brand">야나두 <span>YADADU.COM</span></a>
+  <nav aria-label="주 메뉴"><a data-page="home" href="#home">홈</a><a data-page="music" href="#music">음악 자료실</a><a data-page="videos" href="#videos">영상 자료실</a><a data-page="library" href="#library">일반 자료실</a><a href="#notices">공지사항</a></nav>
+</div></header>
+<main class="wrap" id="main"><noscript><p class="notice">채널과 자료 목록을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  <div id="home-panel" data-panel="home">
+    <section class="notice" id="notices" aria-label="공지사항"><b>공지사항</b><span id="notice-body">테스트 중입니다</span></section>
+    <section class="hero"><div class="hero-copy"><h1>야나두<span>YADADU.COM</span></h1><p>그 시절의 정서가 담긴 노래와 영상</p><div class="actions"><a class="button primary" href="#music">음악 듣기</a><a class="button" href="#videos">영상 보기</a></div></div><div class="hero-image" aria-hidden="true"></div></section>
+    <section class="block" aria-labelledby="channels-heading"><h2 id="channels-heading">유튜브 채널</h2><div class="channels" id="channel-list"></div></section>
+    <section class="block channel-videos" aria-labelledby="channel-videos-heading"><h2 id="channel-videos-heading">채널별 영상</h2><div class="channels video-grid" id="youtube-list"></div></section>
+    <section class="block"><h2>자료실</h2><div class="library-links">
+      <a class="library-card" href="#music"><div class="library-art art-music" aria-hidden="true"></div><div class="library-caption"><strong>음악 자료실</strong><span data-library-count="music">곡 제목 목록 보기</span></div></a>
+      <a class="library-card" href="#videos"><div class="library-art art-video" aria-hidden="true"></div><div class="library-caption"><strong>영상 자료실</strong><span data-library-count="videos">영상 제목 목록 보기</span></div></a>
+      <a class="library-card" href="#library"><div class="library-art art-docs" aria-hidden="true"><i></i></div><div class="library-caption"><strong>일반 자료실</strong><span data-library-count="library">문서 제목 목록 보기</span></div></a>
+    </div></section>
+  </div>
+  <div data-panel="music" hidden><header class="page-intro"><h1>음악 자료실</h1><p>음악 제목 목록</p></header><section class="list-panel" aria-label="음악 제목 목록"><div class="list-summary" aria-live="polite"></div><ul class="title-list"></ul><nav class="pager" aria-label="음악 자료실 페이지"></nav></section></div>
+  <div data-panel="videos" hidden><header class="page-intro"><h1>영상 자료실</h1><p>영상 제목 목록</p></header><section class="list-panel" aria-label="영상 제목 목록"><div class="list-summary" aria-live="polite"></div><ul class="title-list"></ul><nav class="pager" aria-label="영상 자료실 페이지"></nav></section></div>
+  <div data-panel="library" hidden><header class="page-intro"><h1>일반 자료실</h1><p>문서와 참고 자료 제목 목록</p></header><section class="list-panel" aria-label="문서와 참고 자료 제목 목록"><div class="list-summary" aria-live="polite"></div><ul class="title-list"></ul><nav class="pager" aria-label="일반 자료실 페이지"></nav></section></div>
+</main>
+<footer><div class="wrap"><span>야나두 YADADU.COM</span><span>yanadu.com</span></div></footer>
+</body></html>
